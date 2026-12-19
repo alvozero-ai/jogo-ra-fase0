@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crachás — Fase 0</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 16px; }
+  .pg { page-break-after: always; break-after: page; margin: 16px 0; }
+  .pg svg { display: block; }
+  .tela svg { max-width: 100%; height: auto; }
+  @media print { .naoimprime { display: none; } .tela svg { max-width: none; } }
+</style>
+</head>
+<body>
+<div class="naoimprime">
+  <h1>Crachás da Fase 0</h1>
+  <p>Tamanho: <select id="tam"><option value="9">9 cm — teste em casa (folha A4)</option><option value="15" selected>15 cm — padrão (gráfica, A3 ou adesivo)</option><option value="22">22 cm — Arena (gráfica, lona/adesivo)</option></select></p>
+  <p id="info"></p>
+  <p>Imprima em <b>papel ou adesivo FOSCO</b>, em <b>tamanho real (100%, sem "ajustar à página")</b>. Confira com régua: o quadrado preto precisa ter exatamente a medida escolhida. Cole em papelão/PVC para não dobrar.</p>
+</div>
+<div id="crachas" class="tela"></div>
+<script src="dist/app.js"></script>
+<script>renderBadgesPage();</script>
+</body>
+</html>

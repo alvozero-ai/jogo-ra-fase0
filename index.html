@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Fase 0 — Teste do crachá</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: -apple-system, system-ui, sans-serif; overflow: hidden; }
+  #video, #overlay { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #mira { position: fixed; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; pointer-events: none; }
+  #mira::before, #mira::after { content: ''; position: absolute; background: #ff2d2d; box-shadow: 0 0 3px #000; }
+  #mira::before { left: 21px; top: 0; width: 2px; height: 44px; }
+  #mira::after { top: 21px; left: 0; height: 2px; width: 44px; }
+  #banner { position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top) + 12px); text-align: center; font-size: 22px; font-weight: 800; padding: 10px; }
+  #banner:empty { display: none; }
+  #banner.ok { background: rgba(0,170,80,.9); } #banner.err { background: rgba(220,30,30,.9); } #banner.warn { background: rgba(240,180,0,.95); color: #000; }
+  #barra { position: fixed; left: 0; right: 0; width: 100%; bottom: 0; padding: 12px 12px calc(env(safe-area-inset-bottom) + 12px); display: flex; gap: 10px; align-items: center; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
+  #shoot { flex: 1; min-width: 0; height: 76px; font-size: 26px; font-weight: 900; border: 0; border-radius: 16px; background: #ff2d2d; color: #fff; }
+  #shoot:active { transform: scale(.97); background: #c00; }
+  .sm { height: 52px; padding: 0 14px; border: 0; border-radius: 12px; background: rgba(255,255,255,.18); color: #fff; font-size: 15px; font-weight: 700; }
+  #painel { position: fixed; left: 8px; right: 8px; top: calc(env(safe-area-inset-top) + 64px); bottom: calc(env(safe-area-inset-bottom) + 110px); overflow: auto; background: rgba(15,15,20,.94); border-radius: 14px; padding: 14px; font-size: 15px; }
+  #painel label { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0; }
+  #painel select, #painel input { font-size: 16px; padding: 6px; border-radius: 8px; border: 0; min-width: 120px; }
+  #painel h3 { margin: 16px 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { padding: 4px; text-align: center; border-bottom: 1px solid #333; }
+  tr.bom td { color: #3ddc84; font-weight: 700; }
+  .linha { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  #confirmReset { background: #400; padding: 10px; border-radius: 10px; margin-top: 8px; }
+  a { color: #8ab4ff; }
+</style>
+</head>
+<body>
+<video id="video" playsinline muted autoplay></video>
+<canvas id="overlay"></canvas>
+<div id="mira"></div>
+<div id="banner"></div>
+
+<div id="painel" hidden>
+  <h3>Teste</h3>
+  <label>Jogador mirado <select id="expectedId"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+  <label>Distância real <select id="realDistM"><option value="5">5 m</option><option value="10">10 m</option><option value="15">15 m</option><option value="20">20 m</option></select></label>
+  <label>Luz <select id="light"><option value="sol">Sol</option><option value="sombra">Sombra</option></select></label>
+  <label>Ângulo <select id="angle"><option value="frente">De frente</option><option value="45">45°</option></select></label>
+  <label>Crachá (quadrado preto) <select id="tagSizeCm"><option value="9">9 cm (bancada)</option><option value="15">15 cm</option><option value="22">22 cm</option></select></label>
+  <label>Nome do celular <input id="device" placeholder="ex.: iPhone Alba"></label>
+  <h3>Ajustes de leitura</h3>
+  <label>Área de busca <span><input id="fraction" type="range" min="0.3" max="1" step="0.05"> <b id="fractionVal"></b></span></label>
+  <label>Ampliar imagem <select id="upscale"><option value="1">Não</option><option value="2">2×</option></select></label>
+  <div class="linha"><button class="sm" id="calib">Calibrar a 2 m</button></div>
+  <h3>Resultados (<span id="total">0</span> tiros)</h3>
+  <table id="resumo"><thead><tr><th>cm</th><th>m</th><th>luz</th><th>âng</th><th>área</th><th>tiros</th><th>✔</th><th>errado</th><th>✖</th><th>taxa</th></tr></thead><tbody></tbody></table>
+  <div class="linha"><button class="sm" id="export">Exportar CSV</button><button class="sm" id="reset">Zerar teste</button></div>
+  <div id="confirmReset" hidden>Apagar todos os tiros deste celular? <div class="linha"><button class="sm" id="resetYes">Sim, apagar</button><button class="sm" id="resetNo">Não</button></div></div>
+  <p><a href="cracha.html">Imprimir crachás</a></p>
+</div>
+
+<div id="barra"><button class="sm" id="toggleCfg">⚙︎ Teste</button><button id="shoot">ATIRAR</button></div>
+<script src="dist/app.js"></script>
+</body>
+</html>
